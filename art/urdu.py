@@ -12,8 +12,8 @@ STRINGS = {
     "name": "ذیشان حامد",
     "line1": "ستاروں سے آگے جہاں اور بھی ہیں",
     "line2": "ابھی عشق کے امتحاں اور بھی ہیں",
-    "ihsan": "احسان", "manzil": "منزل", "mehfil": "محفل", "noor": "نور",
-    "fankaar": "فنکار", "wapsi": "واپسی", "sujood": "سجود",
+    "caravan1": "میں اکیلا ہی چلا تھا جانب منزل مگر",  # Majrooh Sultanpuri
+    "caravan2": "لوگ ساتھ آتے گئے اور کارواں بنتا گیا",
 }
 
 blob = hb.Blob.from_file_path(FONT)

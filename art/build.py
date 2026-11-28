@@ -627,22 +627,31 @@ def stack():
 
 # ---------- footer + link buttons ----------
 def connect():
-    W, H, P = 1000, 200, 3
-    sky = ('<defs><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3a6e"/>'
-           '<stop offset=".6" stop-color="#8c7fb0"/><stop offset="1" stop-color="#e9d8c8"/></linearGradient></defs>')
-    g = 64
-    mosque, domes, _ = badshahi(235, g)
-    left, _ = city(0, 180, g - 1, 3, 9)
-    right, _ = city(290, 334, g - 1, 3, 9)
-    ground = {(x, y) for x in range(334) for y in range(g - 1, 67)}
+    """Fajr footer: Majrooh Sultanpuri's caravan sher, a free English rendering, and the invitation."""
+    W, H, P = 1000, 280, 3
+    sky = ('<defs><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26305f"/>'
+           '<stop offset=".6" stop-color="#4b4683"/><stop offset=".88" stop-color="#8c7fb0"/><stop offset="1" stop-color="#e9d8c8"/></linearGradient></defs>')
+    g = 90  # ground row, in 3px cells
+    mosque, domes, _ = badshahi(262, g)
+    left, _ = city(0, 205, g - 1, 1, 5)  # low, so the text stays clear
+    right, _ = city(318, 334, g - 1, 3, 9)
+    ground = {(x, y) for x in range(334) for y in range(g - 1, 94)}
+    ur_right = 40 + max(URDU[k]["box"][2] - URDU[k]["box"][0] for k in ("caravan1", "caravan2")) * .026
+    cta = "JOIN THE CARAVAN. LET'S CONNECT."
+    assert 40 + text_w(cta, 3) < (262 - 50) * P, "invitation runs into the mosque"
     scene = (f'<rect width="{W}" height="{H}" fill="url(#f)"/>'
-             + f'<circle class="sun" cx="{235*P}" cy="215" r="60" fill="#fff1d6" opacity=".5" shape-rendering="auto"/>'
+             + f'<circle class="sun" cx="{262*P}" cy="{H+15}" r="60" fill="#fff1d6" opacity=".5" shape-rendering="auto"/>'
              + f'<path fill="#2a1a4a" d="{cells_d(left | right | mosque | domes | ground, P)}"/>'
-             + text("COME SIT IN THE MEHFIL", 40, 34, 3, "#ffffff")
-             + urdu("mehfil", 40 + text_w("COME SIT IN THE MEHFIL", 3) + 18, 62, 36, GOLD)
-             + text("THE DOOR IS ALWAYS OPEN.", 40, 74, 3, "#efe4ff"))
-    css = ".sun{animation:sun 12s ease-in-out infinite}@keyframes sun{50%{transform:translateY(-12px);opacity:.75}}"
-    return svg(W, H, sky + clipped(W, H, scene), css, "Fajr over Lahore: come sit in the mehfil")
+             + f'<g class="l1">{urdu("caravan1", ur_right, 60, 26, GOLD, "end")}</g>'
+             + f'<g class="l2">{urdu("caravan2", ur_right, 114, 26, GOLD, "end")}</g>'
+             + f'<g class="l3">{text("I SET OUT ALONE,", 40, 136, 3, CREAM)}{text("AND A CARAVAN GREW.", 40, 162, 3, CREAM)}</g>'
+             + f'<g class="l4">{text(cta, 40, 196, 3, "#ffffff")}'
+             + text("MAJROOH SULTANPURI · FREELY RENDERED", 40, 224, 2, "#f4eeff") + "</g>")
+    css = (".sun{animation:sun 12s ease-in-out infinite}@keyframes sun{50%{transform:translateY(-12px);opacity:.75}}"
+           ".l1,.l2,.l3,.l4{animation:in 2.4s ease-out both}.l2{animation-delay:1.2s}.l3{animation-delay:2.4s}.l4{animation-delay:3.4s}"
+           "@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}")
+    return svg(W, H, sky + clipped(W, H, scene), css,
+               "Majrooh Sultanpuri: Main akela hi chala tha jaanib-e-manzil magar, log saath aate gaye aur karvaan banta gaya. I set out alone, and a caravan grew. Join the caravan. Let's connect.")
 
 
 LINKS = ["PORTFOLIO", "LINKEDIN", "MEDIUM", "LEETCODE", "EMAIL"]
