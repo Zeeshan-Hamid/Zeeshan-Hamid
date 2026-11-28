@@ -448,9 +448,9 @@ def beyond():
             + section_head("01", "BEYOND THE STARS", W)
             + f'<g class="l1">{urdu("line1", W/2, 132, 33, CREAM, "middle")}</g>'
             + f'<g class="l2">{urdu("line2", W/2, 204, 33, GOLD, "middle")}</g>'
-            + f'<g class="l3">{text("BEYOND THE STARS LIE OTHER WORLDS,", W/2, 238, 4, CREAM, anchor="middle")}'
-            + text("LOVE HAS MORE TRIALS STILL TO COME.", W / 2, 278, 4, CREAM, anchor="middle")
-            + text("ALLAMA IQBAL · BAL-E-JIBRIL · 1935", W / 2, 324, 2, LAV, anchor="middle") + "</g>")
+            + f'<g class="l3">{text("THE STARS ARE NOT THE LIMIT,", W/2, 238, 4, CREAM, anchor="middle")}'
+            + text("PASSION HAS BIGGER TESTS AHEAD.", W / 2, 278, 4, CREAM, anchor="middle")
+            + text("ALLAMA IQBAL, FREELY RENDERED · BAL-E-JIBRIL, 1935", W / 2, 324, 2, LAV, anchor="middle") + "</g>")
     # frame drawn first, so keep content inside the border
     css = (".wp{transform-box:fill-box;transform-origin:center;transform:translate(calc(var(--dx)*.5),calc(var(--dy)*.5));"
            "animation:wp 8s cubic-bezier(.5,0,1,1) infinite}"
@@ -459,7 +459,7 @@ def beyond():
            ".l1,.l2,.l3{animation:in 2.4s ease-out both}.l2{animation-delay:1.4s}.l3{animation-delay:2.8s}"
            "@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}")
     return svg(W, H, clipped(W, H, body), css,
-               "Allama Iqbal: Sitaron se aage jahan aur bhi hain, abhi ishq ke imtihan aur bhi hain. Beyond the stars lie other worlds; love has more trials still to come.")
+               "Allama Iqbal: Sitaron se aage jahan aur bhi hain, abhi ishq ke imtihan aur bhi hain. The stars are not the limit; passion has bigger tests ahead.")
 
 
 # ---------- 02 other worlds: each project is a planet ----------

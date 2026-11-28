@@ -2,7 +2,7 @@
 
 <img src="assets/hero.svg?v=4" width="100%" alt="Pixel art: Zeeshan Hamid, AI engineer, on a Lahore rooftop at night with a laptop and chai; the Badshahi Mosque, Iqbal's tomb and Minar-e-Pakistan behind; kites and lanterns drifting while the sky turns to fajr" />
 
-<img src="assets/beyond.svg?v=4" width="100%" alt="01 Beyond the stars. Allama Iqbal: Sitaron se aage jahan aur bhi hain, abhi ishq ke imtihan aur bhi hain. Beyond the stars lie other worlds; love has more trials still to come." />
+<img src="assets/beyond.svg?v=5" width="100%" alt="01 Beyond the stars. Allama Iqbal: Sitaron se aage jahan aur bhi hain, abhi ishq ke imtihan aur bhi hain. Freely rendered: the stars are not the limit; passion has bigger tests ahead." />
 
 <img src="assets/worlds.svg?v=4" width="100%" alt="02 Other worlds I've built" />
 
