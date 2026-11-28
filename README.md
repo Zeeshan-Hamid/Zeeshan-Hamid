@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/hero.svg?v=7" width="100%" alt="Pixel art for Zeeshan Hamid, AI engineer: a Lahore rooftop at night; the Badshahi Mosque, Iqbal's tomb and Minar-e-Pakistan behind; kites and lanterns drifting while the sky turns to fajr" />
+<img src="assets/hero.svg?v=11" width="100%" alt="Pixel art for Zeeshan Hamid, forward deployed AI engineer building RAG and agentic pipelines for enterprises: a Lahore rooftop at night; the Badshahi Mosque, Iqbal's tomb and Minar-e-Pakistan behind; kites and lanterns drifting while the sky turns to fajr" />
 
 <img src="assets/beyond.svg?v=10" width="100%" alt="01 Beyond the stars. Allama Iqbal: Sitaron se aage jahan aur bhi hain, abhi ishq ke imtihan aur bhi hain. past every star, another world. Past every test, a greater one." />
 
