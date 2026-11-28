@@ -443,7 +443,7 @@ def beyond():
             + f'<g class="l2">{urdu("line2", W/2, 204, 33, GOLD, "middle")}</g>'
             + f'<g class="l3">{text("PAST EVERY STAR, ANOTHER WORLD.", W/2, 238, 4, CREAM, anchor="middle")}'
             + text("PAST EVERY TEST, A GREATER ONE.", W / 2, 278, 4, CREAM, anchor="middle")
-            + text("ALLAMA IQBAL, FREELY RENDERED · BAL-E-JIBRIL, 1935", W / 2, 324, 2, LAV, anchor="middle") + "</g>")
+            + text("ALLAMA IQBAL · BAL-E-JIBRIL, 1935", W / 2, 324, 2, LAV, anchor="middle") + "</g>")
     # frame drawn first, so keep content inside the border
     css = (".wp{transform-box:fill-box;transform-origin:center;transform:translate(calc(var(--dx)*.5),calc(var(--dy)*.5));"
            "animation:wp 8s cubic-bezier(.5,0,1,1) infinite}"
@@ -646,7 +646,7 @@ def connect():
              + f'<g class="l2">{urdu("caravan2", ur_right, 114, 26, GOLD, "end")}</g>'
              + f'<g class="l3">{text("I SET OUT ALONE,", 40, 136, 3, CREAM)}{text("AND A CARAVAN GREW.", 40, 162, 3, CREAM)}</g>'
              + f'<g class="l4">{text(cta, 40, 196, 3, "#ffffff")}'
-             + text("MAJROOH SULTANPURI · FREELY RENDERED", 40, 224, 2, "#f4eeff") + "</g>")
+             + text("MAJROOH SULTANPURI", 40, 224, 2, "#f4eeff") + "</g>")
     css = (".sun{animation:sun 12s ease-in-out infinite}@keyframes sun{50%{transform:translateY(-12px);opacity:.75}}"
            ".l1,.l2,.l3,.l4{animation:in 2.4s ease-out both}.l2{animation-delay:1.2s}.l3{animation-delay:2.4s}.l4{animation-delay:3.4s}"
            "@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}")
