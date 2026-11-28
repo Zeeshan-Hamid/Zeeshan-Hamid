@@ -199,14 +199,14 @@ def badshahi(cx, ground):
     """Badshahi Mosque front: plinth, prayer hall with 5 pointed bays a side, tall pishtaq,
     three domes on drums, 4 minarets. Returns (body, domes, lit arches)."""
     body, domes = set(), set()
-    body |= {(x, y) for x in range(cx - 46, cx + 47) for y in range(ground - 6, ground)}  # plinth
+    body |= {(x, y) for x in range(cx - 50, cx + 51) for y in range(ground - 6, ground)}  # plinth, wider than the outer minarets
     body |= {(x, y) for x in range(cx - 34, cx + 35) for y in range(ground - 20, ground - 6)}  # hall
     body |= {(x, y) for x in range(cx - 12, cx + 13) for y in range(ground - 34, ground - 6)}  # pishtaq
     for gx in (cx - 12, cx + 12):  # guldasta finials
         body |= {(gx, y) for y in range(ground - 37, ground - 34)}
     domes |= onion(cx, ground - 30, 9, drum=6) | onion(cx - 23, ground - 20, 6, drum=3) | onion(cx + 23, ground - 20, 6, drum=3)
-    for mx, top, base, w in [(cx - 34, ground - 30, ground - 20, 3), (cx + 34, ground - 30, ground - 20, 3),
-                             (cx - 46, ground - 50, ground - 6, 5), (cx + 46, ground - 50, ground - 6, 5)]:
+    for mx, top, base, w in [(cx - 34, ground - 30, ground - 6, 3), (cx + 34, ground - 30, ground - 6, 3),
+                             (cx - 46, ground - 50, ground, 5), (cx + 46, ground - 50, ground, 5)]:
         m, d = minaret(mx, top, base, w)
         body |= m; domes |= d
     lit = set()
@@ -277,28 +277,6 @@ def lantern(x, y, dur, delay):
             f'{sprite(LANTERN, 4, x, y, LAMP_PAL)}</g>')
 
 
-# Side view, facing the laptop: t = screen-light rim on the face, r = moonlight rim on the back.
-FIGURE = """
-........cccc......
-.......c####r.....
-......t#####r.....
-......t#####r.....
-......t####r......
-.......###r.......
-......t####r......
-.....t######r.....
-....t########r....
-SSSSSt########r...
-SllSSt########r...
-SSSSS.t#######r...
-SlllS.t#######r...
-SSSSS..t######r...
-KKKKKKKt#######r..
-...tt###########r.
-..t##############r
-"""
-
-
 def havelis(x0, x1, ground, lo, hi, far=False):
     """Old-city skyline: crenellated parapets, jharoka bays, chhatris, rooftop tanks, lit arched windows."""
     blocks, wins = set(), []
@@ -343,7 +321,6 @@ def hero():
     G = 98  # rooftop row, in 4px cells
     defs = ('<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">'
             '<stop offset="0" class="s0"/><stop offset=".55" class="s1"/><stop offset="1" class="s2"/></linearGradient>'
-            f'<radialGradient id="glow"><stop offset="0" stop-color="{TEAL}" stop-opacity=".5"/><stop offset="1" stop-color="{TEAL}" stop-opacity="0"/></radialGradient>'
             f'<radialGradient id="moonglow"><stop offset="0" stop-color="{CREAM}" stop-opacity=".3"/><stop offset="1" stop-color="{CREAM}" stop-opacity="0"/></radialGradient></defs>')
     mx, my = 226, 15  # moon, in cells: high in the clear corner above the figure
     moon = {(x, y) for x in range(mx - 10, mx + 11) for y in range(my - 10, my + 11) if (x - mx) ** 2 + (y - my) ** 2 <= 90} \
@@ -360,17 +337,11 @@ def hero():
     wins = "".join(f'<rect class="win{i%3}" x="{x*P}" y="{y*P}" width="{P}" height="{P}" fill="{GOLD}"/>' for i, (x, y) in enumerate(nwl + nwr))
     fwins = f'<path fill="{GOLD}" opacity=".45" d="{cells_d(set(fwl + fwr), P)}"/>'
 
-    fx, fy, fp = 820, (G - 3) * P - 17 * 6, 6
-    person = sprite(FIGURE, fp, fx, fy, {"#": INK, "c": "#cfc4f2", "r": "#8f86c4", "t": TEAL, "S": "#2f8f8a", "l": "#d8fff9", "K": "#3a4a6a"})
-    chai = sprite("hc\ncc\ncc", 4, fx - 22, (G - 3) * P - 12, {"h": CREAM, "c": "#c98a4a"})
-    steam = "".join(f'<rect class="steam" x="{fx-20+i*4}" y="{(G-3)*P-20}" width="3" height="3" fill="{CREAM}" style="animation-delay:{i*1.2}s"/>' for i in range(2))
-    spool = sprite(".r.\nrRr\n.r.", 4, fx + 112, (G - 3) * P - 12, {"r": ROSE, "R": CREAM})
-
     keep = [(40, 40, 730, 100), (40, 104, 400, 165), (850, 10, 960, 120)]
     scene = (f'<rect width="{W}" height="{H}" fill="url(#sky)"/>'
              + f'<g class="night">{stars(80, W, 250, keepout=keep)}</g>'
              + f'<g class="moon"><circle cx="{mx*P}" cy="{my*P}" r="64" fill="url(#moonglow)" shape-rendering="auto"/><path fill="{CREAM}" d="{cells_d(moon, P)}"/></g>'
-             + kite(866, 196, ROSE, "#8a2b5a", "k1", 0, (fx + 118, (G - 3) * P - 10))
+             + kite(866, 196, ROSE, "#8a2b5a", "k1", 0, (1000, 360))
              + kite(690, 196, TEAL, "#1f6f6a", "k2", -2, (1000, 300))
              + kite(110, 200, GOLD, "#a2622a", "k1", -4, (0, 330))
              + "".join(lantern(x, y, d, dl) for x, y, d, dl in [(300, 330, 22, 0), (470, 340, 26, 8), (960, 330, 24, 4), (130, 340, 28, 14), (690, 345, 25, 18)])
@@ -382,9 +353,6 @@ def hero():
              + f'<path fill="#3a3270" d="{cells_d(domes, P)}"/><path fill="{CREAM}" opacity=".5" d="{cells_d(rim(domes), P)}"/>'
              + f'<path fill="#17123d" d="{cells_d(near_l | near_r, P)}"/><g class="dim">{wins}</g>'
              + f'<path fill="{INK}" d="{cells_d(roof, P)}"/>'
-             + f'<circle class="screen" cx="{fx+15}" cy="{fy+66}" r="40" fill="url(#glow)" shape-rendering="auto"/>'
-             + person + chai + steam + spool
-             + f'<rect class="cur" x="{fx+18}" y="{fy+72}" width="4" height="5" fill="#ffffff"/>'
              + text("ZEESHAN HAMID", 48, 46, 6, CREAM)
              + urdu("name", 48 + text_w("ZEESHAN HAMID", 6) + 26, 80, 43, GOLD)
              + text("AI ENGINEER · LAHORE", 50, 110, 3, TEAL)
@@ -405,11 +373,9 @@ def hero():
            ".win0{animation:win 23s steps(1) infinite}.win1{animation:win 31s steps(1) infinite;animation-delay:-11s}.win2{opacity:.75}"
            "@keyframes win{0%,88%{opacity:1}90%,100%{opacity:.2}}"
            ".arch{animation:arch 6s ease-in-out infinite}@keyframes arch{50%{opacity:.45}}"
-           ".screen{animation:scr 6s ease-in-out infinite}@keyframes scr{50%{opacity:.7}}"
-           ".cur{animation:cur 1.1s steps(1) infinite}@keyframes cur{50%{opacity:0}}"
-           ".steam{animation:steam 3.6s linear infinite}@keyframes steam{0%{opacity:0;transform:translate(0,0)}30%{opacity:.7}100%{opacity:0;transform:translate(3px,-22px)}}")
+)
     return svg(W, H, defs + clipped(W, H, scene), css,
-               "Pixel art: Zeeshan Hamid on a Lahore rooftop at night with a laptop and chai; Badshahi Mosque, Iqbal's tomb and Minar-e-Pakistan behind; kites and lanterns; the sky turning to fajr")
+               "Pixel art: a Lahore rooftop at night; Badshahi Mosque, Iqbal's tomb and Minar-e-Pakistan behind; kites and lanterns; the sky turning to fajr")
 
 
 # ---------- shared section system: every middle panel uses this ----------
