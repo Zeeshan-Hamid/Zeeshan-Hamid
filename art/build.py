@@ -67,6 +67,33 @@ Z ##### ....# ...#. ..#.. .#... #.... #####
 * ..... #.#.# .###. ##### .###. #.#.# ....."""
 FONT = {ln[0]: ln[2:].split() for ln in _F.splitlines()}
 FONT[" "] = ["....."] * 7
+_L = """a ..... ..... .###. ....# .#### #...# .#### ..... .....
+b #.... #.... ####. #...# #...# #...# ####. ..... .....
+c ..... ..... .###. #.... #.... #...# .###. ..... .....
+d ....# ....# .#### #...# #...# #...# .#### ..... .....
+e ..... ..... .###. #...# ##### #.... .###. ..... .....
+f ..##. .#..# .#... ###.. .#... .#... .#... ..... .....
+g ..... ..... .#### #...# #...# #...# .#### ....# .###.
+h #.... #.... ####. #...# #...# #...# #...# ..... .....
+i ..#.. ..... .##.. ..#.. ..#.. ..#.. .###. ..... .....
+j ...#. ..... ..##. ...#. ...#. ...#. ...#. #..#. .##..
+k #.... #.... #..#. #.#.. ##... #.#.. #..#. ..... .....
+l .##.. ..#.. ..#.. ..#.. ..#.. ..#.. .###. ..... .....
+m ..... ..... ##.#. #.#.# #.#.# #.#.# #.#.# ..... .....
+n ..... ..... ####. #...# #...# #...# #...# ..... .....
+o ..... ..... .###. #...# #...# #...# .###. ..... .....
+p ..... ..... ####. #...# #...# #...# ####. #.... #....
+q ..... ..... .#### #...# #...# #...# .#### ....# ....#
+r ..... ..... #.##. ##..# #.... #.... #.... ..... .....
+s ..... ..... .#### #.... .###. ....# ####. ..... .....
+t .#... .#... ###.. .#... .#... .#..# ..##. ..... .....
+u ..... ..... #...# #...# #...# #..## .##.# ..... .....
+v ..... ..... #...# #...# #...# .#.#. ..#.. ..... .....
+w ..... ..... #...# #...# #.#.# #.#.# .#.#. ..... .....
+x ..... ..... #...# .#.#. ..#.. .#.#. #...# ..... .....
+y ..... ..... #...# #...# #...# #...# .#### ....# .###.
+z ..... ..... ##### ...#. ..#.. .#... ##### ..... ....."""
+FONT |= {ln[0]: ln[2:].split() for ln in _L.splitlines()}  # lowercase, 9 rows: 2 for descenders
 
 
 def runs(cells):
@@ -93,8 +120,8 @@ def text_w(s, px):
     return (len(s) * 6 - 1) * px
 
 
-def text(s, x, y, px, fill, cls="", anchor="start"):
-    s = s.upper()
+def text(s, x, y, px, fill, cls="", anchor="start", upper=True):
+    s = s.upper() if upper else s
     x -= {"start": 0, "middle": text_w(s, px) / 2, "end": text_w(s, px)}[anchor]
     cells = {(i * 6 + c, r) for i, ch in enumerate(s) for r, row in enumerate(FONT[ch]) for c, v in enumerate(row) if v == "#"}
     c = f' class="{cls}"' if cls else ""
@@ -428,101 +455,117 @@ def beyond():
                "Allama Iqbal: Sitaron se aage jahan aur bhi hain, abhi ishq ke imtihan aur bhi hain. Past every star, another world. Past every test, a greater one.")
 
 
-# ---------- 02 other worlds: each project is a planet ----------
-# Add a project = add a row. kind picks the planet's moon/ring/shield/signal.
-WORLDS = [
-    dict(slug="apsis", kicker="01 · FLAGSHIP", title="APSIS", sub="AI THAT NEVER INVENTS A NUMBER", kind="orbit",
-         desc="WEARABLE DATA, A PHONE DASHBOARD AND A CLAUDE MCP SERVER.", tags="NEXT.JS · SUPABASE · MCP",
-         status="PRIVATE", cols=("#1f6f6a", TEAL, "#b8f2ea")),
-    dict(slug="repo-intel", kicker="02 · DEV TOOLS", title="REPOSITORY INTELLIGENCE", sub="DOCS THAT KEEP UP WITH CODE", kind="ring",
-         desc="INDEXES 5 LANGUAGES LOCALLY. DOCS UPDATE AS THE CODE CHANGES.", tags="VS CODE EXTENSION + CLI",
-         status="PRIVATE", cols=("#4b3a9a", "#9d8cf0", "#e3dcff")),
-    dict(slug="secret-manager", kicker="03 · SECURITY", title="SECRET MANAGER", sub="THE SERVER NEVER SEES IT", kind="shield",
-         desc="ONE-TIME SECRETS, ENCRYPTED IN-BROWSER, GONE AFTER ONE VIEW.", tags="ZERO-KNOWLEDGE · TS",
-         status="SOURCE >", cols=("#7a5a1a", GOLD, "#fff0c8")),
-    dict(slug="logsmate", kicker="04 · GEN AI", title="LOGSMATE", sub="LOGS THAT EXPLAIN THEMSELVES", kind="signal",
-         desc="LLM + RAG OVER HDFS AND ANDROID LOGS. FINDS ANOMALIES, SAYS WHY.", tags="CHROMA · FASTAPI · LLMS",
-         status="SOURCE >", cols=("#7a2a4a", ROSE, "#ffd6e0")),
+# ---------- 02 other worlds: each project is a small living system ----------
+# Add a project = add a row. `flow` = icons left to right; `screen` = the animated output.
+SYSTEMS = [
+    dict(slug="apsis", kicker="FLAGSHIP · HEALTH AI", title="APSIS", accent=TEAL,
+         sub="Talk to your health.", desc="AI that never invents a number.",
+         flow=[("watch", "WATCH"), ("db", "DATA"), ("ai", "AI")], screen="rings",
+         tags="NEXT.JS · SUPABASE · MCP", status="PRIVATE"),
+    dict(slug="repo-intel", kicker="DEV TOOLS · AI DOCS", title="REPO INTELLIGENCE", accent="#9d8cf0",
+         sub="Docs that keep up.", desc="Indexes code locally and keeps docs fresh.",
+         flow=[("code", "CODE"), ("scan", "INDEX"), ("ai", "AI")], screen="docs",
+         tags="VS CODE · CLI · 5 LANGS", status="PRIVATE"),
+    dict(slug="secret-manager", kicker="SECURITY · ZERO-KNOWLEDGE", title="SECRET MANAGER", accent=GOLD,
+         sub="Read once, then gone.", desc="Encrypted in-browser. Server never sees it.",
+         flow=[("lock", "LOCK"), ("server", "SERVER"), ("eye", "VIEW")], screen="burn",
+         tags="AES-256-GCM · WEB CRYPTO", status="SOURCE >"),
+    dict(slug="logsmate", kicker="GEN AI · RAG", title="LOGSMATE", accent=ROSE,
+         sub="Your logs, explained.", desc="LLM + RAG finds the anomaly and says why.",
+         flow=[("logs", "LOGS"), ("db", "RAG"), ("ai", "LLM")], screen="term",
+         tags="CHROMA · FASTAPI · LLMS", status="SOURCE >"),
 ]
 
-
-def planet(cx, cy, r, cols, P=4):
-    """Pixel planet: banded surface that rotates (stepped slide, clipped to the disc), lit from the upper left."""
-    dark, mid, light = cols
-    disc = {(x, y) for x in range(-r, r + 1) for y in range(-r, r + 1) if x * x + y * y <= r * r + r}
-    period = 2 * r + 2
-    tex = {}
-    for x in range(-r - period, r + 1):
-        for y in range(-r, r + 1):
-            v = math.sin((y + 2 * math.sin((x % period) / period * 2 * math.pi)) * .7)
-            tex[(x, y)] = mid if v > .25 else dark if v < -.45 else None
-    spots = {(x, y) for x in range(-r - period, r + 1) for y in range(-r, r + 1) if ((x % period) * 7 + y * 13) % 23 == 0}
-    ox, oy = cx - r * P, cy - r * P
-    sh = lambda c: {(x + r, y + r) for x, y in c}
-    shade = {(x, y) for x, y in disc if (x + r * .45) ** 2 + (y + r * .45) ** 2 > (r * 1.25) ** 2}
-    hi = {(x, y) for x, y in disc if (x + r * .5) ** 2 + (y + r * .5) ** 2 < (r * .35) ** 2}
-    by = {}
-    for k, c in tex.items():
-        if c:
-            by.setdefault(c, set()).add(k)
-    surf = "".join(f'<path fill="{c}" d="{cells_d(sh(v), P, ox, oy)}"/>' for c, v in by.items())
-    surf += f'<path fill="{light}" opacity=".6" d="{cells_d(sh(spots), P, ox, oy)}"/>'
-    return (f'<defs><clipPath id="disc"><path d="{cells_d(sh(disc), P, ox, oy)}"/></clipPath></defs>'
-            f'<path fill="{dark}" d="{cells_d(sh(disc), P, ox, oy)}"/>'
-            f'<g clip-path="url(#disc)"><g class="spin" style="animation-timing-function:steps({period})">{surf}</g></g>'
-            f'<path fill="{INK}" opacity=".5" d="{cells_d(sh(shade), P, ox, oy)}"/>'
-            f'<path fill="{light}" opacity=".35" d="{cells_d(sh(hi), P, ox, oy)}"/>'), period * P
+ICONS = {  # 8x8 pixel icons
+    "watch": "..####..\n..#..#..\n.######.\n.#....#.\n.#.##.#.\n.#....#.\n.######.\n..####..",
+    "db": "..####..\n.#....#.\n..####..\n.#....#.\n..####..\n.#....#.\n..####..\n........",
+    "ai": ".#.##.#.\n########\n.#....#.\n##.##.##\n.#.##.#.\n##....##\n########\n.#.##.#.",
+    "code": "........\n.#....#.\n#......#\n#..##..#\n#......#\n.#....#.\n........\n........",
+    "scan": ".####...\n#....#..\n#....#..\n#....#..\n.####...\n....##..\n.....##.\n......##",
+    "lock": "..####..\n.#....#.\n.#....#.\n########\n###..###\n###..###\n########\n........",
+    "server": "########\n#.#....#\n########\n#.#....#\n########\n#.#....#\n########\n........",
+    "eye": "........\n..####..\n.#....#.\n#..##..#\n#..##..#\n.#....#.\n..####..\n........",
+    "logs": "######..\n#....##.\n#.##..#.\n#.....#.\n#.###.#.\n#.....#.\n#.##..#.\n#######.",
+}
 
 
-def world_card(w, i):
-    W, H = 490, 340
-    cx, cy, r = 110, 128, 12
-    dark, mid, light = w["cols"]
-    back, front = "", ""
-    R = r * 4
-    if w["kind"] == "orbit":  # Apsis: an elliptical orbit with its two apsides marked
-        e = f'transform="translate({cx} {cy}) rotate(-18)"'
-        back = (f'<g {e}><ellipse rx="{R+38}" ry="20" fill="none" stroke="{light}" stroke-opacity=".35" stroke-dasharray="3 5" shape-rendering="auto"/>'
-                f'<rect x="{-R-41}" y="-3" width="6" height="6" fill="{CREAM}"/><rect x="{R+35}" y="-3" width="6" height="6" fill="{CREAM}"/></g>'
-                f'<g {e}><g transform="scale(1 .23)"><g class="orb"><rect x="{R+35}" y="-13" width="7" height="26" fill="{light}"/></g></g></g>')
-        front = (f'<g clip-path="url(#front)"><g {e}><g transform="scale(1 .23)"><g class="orb"><rect x="{R+35}" y="-13" width="7" height="26" fill="{light}"/></g></g></g></g>')
-    elif w["kind"] == "ring":  # Repository Intelligence: an index ring
-        ring = f'<ellipse rx="{R+30}" ry="13" fill="none" stroke="{light}" stroke-width="5" stroke-dasharray="4 4" class="rng" shape-rendering="auto"/>'
-        back = f'<g transform="translate({cx} {cy}) rotate(-12)" opacity=".55">{ring}</g>'
-        front = f'<g clip-path="url(#front)"><g transform="translate({cx} {cy}) rotate(-12)">{ring}</g></g>'
-    elif w["kind"] == "shield":  # Secret Manager: a sealed field and a padlock
-        front = (f'<circle class="fld" cx="{cx}" cy="{cy}" r="{R+18}" fill="none" stroke="{light}" stroke-width="2" stroke-dasharray="6 6" shape-rendering="auto"/>'
-                 + sprite(".###.\n#...#\n#...#\n#####\n##.##\n##.##\n#####", 3, cx + R + 4, cy - R - 24, {"#": CREAM}))
-    elif w["kind"] == "signal":  # LogsMate: pings out, one anomaly blinking on the surface
-        back = "".join(f'<circle class="ping" cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{light}" stroke-width="2" '
-                       f'style="animation-delay:{k*1.3}s" shape-rendering="auto"/>' for k in range(3))
-        front = f'<rect class="blip" x="{cx+14}" y="{cy-6}" width="8" height="8" fill="#ff4d6d"/>'
-    p, slide = planet(cx, cy, r, w["cols"])
-    col = 214
-    y = 40
-    side = text(w["kicker"], col, y, 2, DIM)
-    y += 26
-    for line in wrap(w["title"], 14):
-        side += text(line, col, y, 3, CREAM); y += 26
-    y += 6
-    for line in wrap(w["sub"], 14):
-        side += text(line, col, y, 3, mid); y += 26
-    assert y <= 212, w["slug"]
-    lines = wrap(w["desc"], 24)
-    assert len(lines) <= 3 and len(w["tags"]) + len(w["status"]) <= 31, w["slug"]
-    info = "".join(text(l, 40, 226 + k * 24, 3, "#cfc4f2") for k, l in enumerate(lines))
-    info += f'<rect x="40" y="306" width="{W-80}" height="2" fill="#2a2160"/>'
-    info += text(w["tags"], 40, 318, 2, DIM) + text(w["status"], W - 40, 318, 2, mid if ">" in w["status"] else DIM, anchor="end")
-    clip_front = f'<defs><clipPath id="front"><rect x="0" y="{cy}" width="{W}" height="{H}"/></clipPath></defs>'
-    body = frame(W, H, PANEL) + clip_front + stars(14, W - 20, 210, 2, keepout=[(col - 10, 30, W, 212), (cx - 90, cy - 70, cx + 90, cy + 70)]) + back + p + front + side + info
-    css = (STAR_CSS + f".spin{{animation:spin {18 + i*3}s infinite}}@keyframes spin{{from{{transform:translateX(0)}}to{{transform:translateX({slide}px)}}}}"
-           ".orb{animation:orb 9s linear infinite}@keyframes orb{to{transform:rotate(360deg)}}"
-           ".rng{animation:rng 6s linear infinite}@keyframes rng{to{stroke-dashoffset:-16}}"
-           ".fld{transform-box:fill-box;transform-origin:center;animation:fld 24s linear infinite}@keyframes fld{to{transform:rotate(360deg)}}"
-           ".ping{transform-box:fill-box;transform-origin:center;animation:ping 4s ease-out infinite;opacity:0}"
-           "@keyframes ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.1);opacity:0}}"
-           ".blip{animation:cur 1.6s steps(1) infinite}@keyframes cur{50%{opacity:0}}")
-    return svg(W, H, body, css, f'{w["title"].title()}: {w["sub"].capitalize()}. {w["desc"].capitalize()}')
+def screen(kind, x, y, w, h, accent):
+    """Tiny animated product output. Base styles are the end state, so reduced motion shows the result."""
+    out = f'<path fill="#1c1a48" d="M{x+4} {y}h{w-8}v4h4v{h-8}h-4v4h-{w-8}v-4h-4v-{h-8}h4z"/>'
+    if kind == "rings":  # Apsis: three activity rings closing, a heart line under them
+        for k, (r, c) in enumerate([(26, TEAL), (19, GOLD), (12, ROSE)]):
+            cx, cy = x + 38, y + 40
+            out += (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{c}" stroke-opacity=".2" stroke-width="5" shape-rendering="auto"/>'
+                    f'<circle class="ring" style="animation-delay:{k*.3}s" cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{c}" stroke-width="5" '
+                    f'pathLength="100" stroke-dasharray="78 100" transform="rotate(-90 {cx} {cy})" shape-rendering="auto"/>')
+        out += text("72", x + 82, y + 20, 3, CREAM) + text("BPM", x + 122, y + 26, 2, DIM)
+        out += f'<path class="beat" fill="none" stroke="{ROSE}" stroke-width="3" d="M{x+80} {y+60}h14l5 -12l6 22l5 -10h12l4 -6l4 6h18"/>'
+        out += text("SLEEP 7H", x + 82, y + 76, 2, LAV)
+    elif kind == "docs":  # Repo Intelligence: a code line changes, the doc line rewrites to match
+        for k, wl in enumerate([40, 56, 30, 48, 36]):
+            out += f'<rect x="{x+12}" y="{y+14+k*14}" width="{wl}" height="6" fill="{"#9d8cf0" if k != 2 else GOLD}" {"class=\"chg\"" if k == 2 else ""} opacity=".8"/>'
+        out += f'<rect x="{x+w//2-2}" y="{y+10}" width="2" height="{h-20}" fill="#2a2160"/>'
+        for k, wl in enumerate([60, 44, 52, 38]):
+            out += f'<rect x="{x+w//2+10}" y="{y+14+k*16}" width="{wl}" height="6" fill="{CREAM}" opacity=".7" {"class=\"rew\"" if k == 1 else ""}/>'
+        out += text("SYNCED", x + w // 2 + 10, y + h - 20, 2, TEAL, cls="upd")
+    elif kind == "burn":  # Secret Manager: the secret is shown once, then dissolves
+        dots = "".join(f'<rect class="bit" style="animation-delay:{(i*7%11)*.08:.2f}s" x="{x+18+i%12*10}" y="{y+22+i//12*10}" width="8" height="8" fill="{GOLD}"/>' for i in range(24))
+        out += dots + text("VIEWED. GONE.", x + 18, y + 56, 2, CREAM) + text("24H MAX", x + 18, y + 76, 2, DIM)
+    elif kind == "term":  # LogsMate: logs stream, one row is the anomaly, the AI says why
+        for k in range(5):
+            bad = k == 3
+            out += f'<rect x="{x+12}" y="{y+12+k*12}" width="{[110,90,120,104,70][k]}" height="6" fill="{"#ff4d6d" if bad else LAV}" opacity="{1 if bad else .5}" {"class=\"bad\"" if bad else ""}/>'
+        out += text("WHY: DISK FULL", x + 12, y + 76, 2, TEAL, cls="why")
+    return out
+
+
+def system_card(s, i):
+    W, H = 490, 380
+    acc = s["accent"]
+    band_h = 150
+    body = frame(W, H, PANEL) + f'<rect x="12" y="12" width="{W-24}" height="{band_h}" fill="#130f37"/>'
+    body += stars(10, W - 20, band_h - 10, 2, keepout=[(20, 40, W - 20, 140)])
+    # pipeline: icon nodes joined by traces, a packet runs along, nodes light as it passes
+    xs = [36 + k * 84 for k in range(len(s["flow"]))]
+    cy = 70
+    sx, sw = 290, 176
+    trace = f"M{xs[0]+44} {cy}H{sx}"
+    body += f'<path d="{trace}" stroke="#2a2160" stroke-width="3" fill="none"/>'
+    body += f'<path class="pk" d="{trace}" stroke="{acc}" stroke-width="3" fill="none" pathLength="100" stroke-dasharray="10 90"/>'
+    for k, ((icon, label), x) in enumerate(zip(s["flow"], xs)):
+        assert len(label) <= 6, label  # labels sit 84px apart
+        body += (f'<g class="nd" style="animation-delay:{k*.6:.1f}s">'
+                 f'<path fill="#1c1a48" d="M{x+4} {cy-22}h36v4h4v36h-4v4h-36v-4h-4v-36h4z"/>'
+                 + sprite(ICONS[icon], 4, x + 6, cy - 16, {"#": acc}) + "</g>"
+                 + text(label, x + 22, cy + 34, 2, LAV, anchor="middle"))
+    body += screen(s["screen"], sx, 26, sw, 100, acc)
+    # words: big title, one plain-English line, one detail line, then tags
+    y = band_h + 30
+    body += text(s["kicker"], 40, y, 2, acc)
+    y += 22
+    for line in wrap(s["title"], 17):
+        body += text(line, 40, y, 4, CREAM); y += 34
+    body += text(s["sub"], 40, y + 4, 3, acc, upper=False); y += 40
+    lines = wrap(s["desc"], 22)
+    assert len(lines) <= 2 and len(wrap(s["sub"], 22)) == 1, s["slug"]
+    for line in lines:
+        body += text(line, 40, y, 3, "#d9d0f5", upper=False); y += 30
+    assert y <= H - 44, (s["slug"], y)
+    body += f'<rect x="40" y="{H-46}" width="{W-80}" height="2" fill="#2a2160"/>'
+    body += text(s["tags"], 40, H - 32, 2, DIM) + text(s["status"], W - 40, H - 32, 2, acc if ">" in s["status"] else DIM, anchor="end")
+    assert text_w(s["tags"], 2) + text_w(s["status"], 2) < W - 100, s["slug"]
+    css = (STAR_CSS
+           + ".pk{animation:pk 3.6s linear infinite}@keyframes pk{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}"
+           ".nd{animation:nd 3.6s ease-in-out infinite}@keyframes nd{0%,100%{opacity:.75}15%{opacity:1}}"
+           ".ring{animation:ring 6s ease-out infinite}@keyframes ring{0%{stroke-dasharray:0 100}40%,100%{stroke-dasharray:78 100}}"
+           ".beat{stroke-dasharray:140;animation:beat 2.4s linear infinite}@keyframes beat{from{stroke-dashoffset:140}to{stroke-dashoffset:0}}"
+           ".chg{animation:chg 5s steps(1) infinite}@keyframes chg{0%,30%{fill:#9d8cf0}}"
+           ".rew{transform-box:fill-box;animation:rew 5s ease-out infinite}@keyframes rew{0%,35%{transform:scaleX(.2);opacity:.2}60%,100%{transform:none}}"
+           ".upd{animation:upd 5s steps(1) infinite}@keyframes upd{0%,55%{opacity:0}}"
+           ".bit{animation:bit 6s ease-in infinite}@keyframes bit{0%,30%{opacity:1}55%,100%{opacity:0}}"
+           ".bad{animation:bad 1.2s steps(1) infinite}@keyframes bad{50%{opacity:.4}}"
+           ".why{animation:why 5s steps(1) infinite}@keyframes why{0%,30%{opacity:0}}")
+    return svg(W, H, body, css, f'{s["title"].title()}: {s["sub"]} {s["desc"]}')
 
 
 def worlds_head():
@@ -613,7 +656,7 @@ def button(label):
 def main():
     OUT.mkdir(exist_ok=True)
     files = {"hero.svg": hero(), "beyond.svg": beyond(), "worlds.svg": worlds_head(), "stack.svg": stack(), "connect.svg": connect()}
-    files |= {f"world-{w['slug']}.svg": world_card(w, i) for i, w in enumerate(WORLDS)}
+    files |= {f"system-{x['slug']}.svg": system_card(x, i) for i, x in enumerate(SYSTEMS)}
     files |= {f"link-{l.lower()}.svg": button(l) for l in LINKS}
     for old in OUT.glob("*.svg"):  # drop art that is no longer generated
         if old.name not in files:
@@ -625,7 +668,7 @@ def main():
         (OUT / name).write_text(s)
         print(f"{name:26} {len(s)/1024:6.1f} KB")
     assert runs({(0, 0), (1, 0), (3, 0)}) == [(0, 0, 2), (3, 0, 1)]
-    assert all(len(r) == 5 for g in FONT.values() for r in g) and all(len(g) == 7 for g in FONT.values())
+    assert all(len(r) == 5 for g in FONT.values() for r in g) and all(len(g) in (7, 9) for g in FONT.values())
 
 
 if __name__ == "__main__":
