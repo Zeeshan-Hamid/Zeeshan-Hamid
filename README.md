@@ -1,28 +1,22 @@
 <div align="center">
 
-<img src="assets/hero.svg?v=3" width="100%" alt="Pixel art: Zeeshan Hamid, AI engineer, on a Lahore rooftop at night with a laptop and chai, the Badshahi Mosque behind, kites and lanterns drifting while the sky turns to fajr" />
+<img src="assets/hero.svg?v=4" width="100%" alt="Pixel art: Zeeshan Hamid, AI engineer, on a Lahore rooftop at night with a laptop and chai; the Badshahi Mosque, Iqbal's tomb and Minar-e-Pakistan behind; kites and lanterns drifting while the sky turns to fajr" />
 
-<img src="assets/soul.svg?v=3" width="100%" alt="Allama Iqbal, Bal-e-Jibril: Sitaron se aage jahan aur bhi hain, abhi ishq ke imtihan aur bhi hain. Beyond the stars there are other worlds; love has still more trials ahead." />
+<img src="assets/beyond.svg?v=4" width="100%" alt="01 Beyond the stars. Allama Iqbal: Sitaron se aage jahan aur bhi hain, abhi ishq ke imtihan aur bhi hain. Beyond the stars lie other worlds; love has more trials still to come." />
 
-<img src="assets/lexicon.svg?v=3" width="100%" alt="The words I name my work after: ihsan (excellence), manzil (destination), mehfil (gathering), noor (light), fankaar (artist), wapsi (return), sujood (prostration)" />
+<img src="assets/worlds.svg?v=4" width="100%" alt="02 Other worlds I've built" />
 
-<img src="assets/stack.svg?v=3" width="100%" alt="Stack as constellations. The mind: Python, LLM agents, RAG, MCP, PyTorch. The hands: TypeScript, React, Next.js, Expo, Tailwind. The roots: Node, FastAPI, Postgres, Supabase, MongoDB." />
+<img src="assets/world-apsis.svg?v=4" width="49.5%" alt="Apsis (flagship): AI that never invents a number. Wearable data, a phone dashboard and a Claude MCP server. Private build." /><img src="assets/world-repo-intel.svg?v=4" width="49.5%" alt="Repository Intelligence: docs that keep up with code. Indexes 5 languages locally; a VS Code extension and CLI. Private build." />
+<a href="https://github.com/Zeeshan-Hamid/Secret-Manager"><img src="assets/world-secret-manager.svg?v=4" width="49.5%" alt="Secret Manager: zero-knowledge, one-time secrets encrypted in the browser (source)" /></a><a href="https://github.com/Zeeshan-Hamid/AI-GenAI_Projects/tree/main/LogsMate"><img src="assets/world-logsmate.svg?v=4" width="49.5%" alt="LogsMate: LLM and RAG over HDFS and Android logs that finds anomalies and explains why (source)" /></a>
 
-<br/>
+<img src="assets/stack.svg?v=4" width="100%" alt="03 The sky I build with. The mind: Python, LLM agents, RAG, MCP, PyTorch. The hands: Tailwind, TypeScript, Next.js, React, Expo. The roots: Node, FastAPI, Postgres, Supabase, MongoDB." />
 
-<a href="https://mahfil-landing.vercel.app"><img src="assets/card-mahfil.svg?v=3" width="49.5%" alt="Mahfil: an AI-powered cultural events platform (live)" /></a><a href="https://wapsi-tau.vercel.app"><img src="assets/card-wapsi.svg?v=3" width="49.5%" alt="Wapsi: the fastest way back home for a lost pet (live)" /></a>
-<a href="https://github.com/Zeeshan-Hamid/personal-ai-powered-todo-app"><img src="assets/card-voice-todo.svg?v=3" width="49.5%" alt="Voice Todo: Whisper and AI agents turn speech into lists (source)" /></a><a href="https://github.com/Zeeshan-Hamid/Secret-Manager"><img src="assets/card-secret-manager.svg?v=3" width="49.5%" alt="Secret Manager: zero-knowledge one-time secret sharing (source)" /></a>
-<img src="assets/card-sujoodly.svg?v=3" width="49.5%" alt="Sujoodly: a gentle prayer-tracking companion (in the workshop)" /><img src="assets/card-manzil.svg?v=3" width="49.5%" alt="Manzil: an AI co-pilot for university admissions (in the workshop)" />
-<img src="assets/card-repo-intel.svg?v=3" width="49.5%" alt="Repository Intelligence: local-first code indexing and living docs (in the workshop)" /><img src="assets/card-apsis.svg?v=3" width="49.5%" alt="Apsis: a personal health orbit with a Claude MCP connector (in the workshop)" />
+<img src="assets/connect.svg?v=4" width="100%" alt="Fajr over Lahore: come sit in the mehfil" />
 
-<br/><br/>
-
-<img src="assets/connect.svg?v=3" width="100%" alt="Fajr over Lahore: come sit in the mehfil" />
-
-<a href="https://zeeshan-hamid.netlify.app/"><img src="assets/link-portfolio.svg?v=3" height="46" alt="Portfolio" /></a>
-<a href="https://www.linkedin.com/in/zeeshan-hamid-b0a198224"><img src="assets/link-linkedin.svg?v=3" height="46" alt="LinkedIn" /></a>
-<a href="https://medium.com/@zeeshanhamid17"><img src="assets/link-medium.svg?v=3" height="46" alt="Medium" /></a>
-<a href="https://leetcode.com/u/zeeshan_hamid/"><img src="assets/link-leetcode.svg?v=3" height="46" alt="LeetCode" /></a>
-<a href="mailto:zeeshanhamid03@gmail.com"><img src="assets/link-email.svg?v=3" height="46" alt="Email" /></a>
+<a href="https://zeeshan-hamid.netlify.app/"><img src="assets/link-portfolio.svg?v=4" height="46" alt="Portfolio" /></a>
+<a href="https://www.linkedin.com/in/zeeshan-hamid-b0a198224"><img src="assets/link-linkedin.svg?v=4" height="46" alt="LinkedIn" /></a>
+<a href="https://medium.com/@zeeshanhamid17"><img src="assets/link-medium.svg?v=4" height="46" alt="Medium" /></a>
+<a href="https://leetcode.com/u/zeeshan_hamid/"><img src="assets/link-leetcode.svg?v=4" height="46" alt="LeetCode" /></a>
+<a href="mailto:zeeshanhamid03@gmail.com"><img src="assets/link-email.svg?v=4" height="46" alt="Email" /></a>
 
 </div>
