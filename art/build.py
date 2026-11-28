@@ -654,7 +654,7 @@ def connect():
                "Majrooh Sultanpuri: Main akela hi chala tha jaanib-e-manzil magar, log saath aate gaye aur karvaan banta gaya. I set out alone, and a caravan grew. Join the caravan. Let's connect.")
 
 
-LINKS = ["PORTFOLIO", "LINKEDIN", "MEDIUM", "LEETCODE", "EMAIL"]
+LINKS = ["LINKEDIN", "MEDIUM", "LEETCODE", "EMAIL"]
 
 
 def button(label):

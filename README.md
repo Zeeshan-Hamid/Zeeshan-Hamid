@@ -13,8 +13,7 @@
 
 <img src="assets/connect.svg?v=10" width="100%" alt="Fajr over Lahore. Majrooh Sultanpuri: Main akela hi chala tha jaanib-e-manzil magar, log saath aate gaye aur karvaan banta gaya. I set out alone, and a caravan grew. Join the caravan. Let's connect." />
 
-<a href="https://zeeshan-hamid.netlify.app/"><img src="assets/link-portfolio.svg?v=7" height="46" alt="Portfolio" /></a>
-<a href="https://www.linkedin.com/in/zeeshan-hamid-b0a198224"><img src="assets/link-linkedin.svg?v=7" height="46" alt="LinkedIn" /></a>
+<a href="https://www.linkedin.com/in/zeeshanhamid-ai/"><img src="assets/link-linkedin.svg?v=7" height="46" alt="LinkedIn" /></a>
 <a href="https://medium.com/@zeeshanhamid17"><img src="assets/link-medium.svg?v=7" height="46" alt="Medium" /></a>
 <a href="https://leetcode.com/u/zeeshan_hamid/"><img src="assets/link-leetcode.svg?v=7" height="46" alt="LeetCode" /></a>
 <a href="mailto:zeeshanhamid03@gmail.com"><img src="assets/link-email.svg?v=7" height="46" alt="Email" /></a>
