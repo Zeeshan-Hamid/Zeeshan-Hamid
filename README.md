@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/hero.svg?v=11" width="100%" alt="Pixel art for Zeeshan Hamid, forward deployed AI engineer building RAG and agentic pipelines for enterprises: a Lahore rooftop at night; the Badshahi Mosque, Iqbal's tomb and Minar-e-Pakistan behind; kites and lanterns drifting while the sky turns to fajr" />
+<img src="assets/hero.svg?v=12" width="100%" alt="Pixel art for Zeeshan Hamid, forward deployed AI engineer building RAG and agentic pipelines for enterprises: a rooftop at night; the Badshahi Mosque, Iqbal's tomb and Minar-e-Pakistan behind; kites and lanterns drifting while the sky turns to fajr" />
 
 <img src="assets/beyond.svg?v=10" width="100%" alt="01 Beyond the stars. Allama Iqbal: Sitaron se aage jahan aur bhi hain, abhi ishq ke imtihan aur bhi hain. past every star, another world. Past every test, a greater one." />
 
@@ -11,7 +11,7 @@
 
 <img src="assets/stack.svg?v=7" width="100%" alt="03 The sky I build with. The mind: Python, LLM agents, RAG, MCP, PyTorch. The hands: Tailwind, TypeScript, Next.js, React, Expo. The roots: Node, FastAPI, Postgres, Supabase, MongoDB." />
 
-<img src="assets/connect.svg?v=10" width="100%" alt="Fajr over Lahore. Majrooh Sultanpuri: Main akela hi chala tha jaanib-e-manzil magar, log saath aate gaye aur karvaan banta gaya. I set out alone, and a caravan grew. Join the caravan. Let's connect." />
+<img src="assets/connect.svg?v=12" width="100%" alt="Fajr over the old city. Majrooh Sultanpuri: Main akela hi chala tha jaanib-e-manzil magar, log saath aate gaye aur karvaan banta gaya. I set out alone, and a caravan grew. Join the caravan. Let's connect." />
 
 <a href="https://www.linkedin.com/in/zeeshanhamid-ai/"><img src="assets/link-linkedin.svg?v=7" height="46" alt="LinkedIn" /></a>
 <a href="https://medium.com/@zeeshanhamid17"><img src="assets/link-medium.svg?v=7" height="46" alt="Medium" /></a>

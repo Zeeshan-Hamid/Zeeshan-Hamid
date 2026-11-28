@@ -382,7 +382,7 @@ def hero():
              + f'<path fill="{INK}" d="{cells_d(roof, P)}"/>'
              + text("ZEESHAN HAMID", 48, 46, 6, CREAM)
              + urdu("name", 48 + text_w("ZEESHAN HAMID", 6) + 26, 80, 43, GOLD)
-             + text("FORWARD DEPLOYED AI ENGINEER · LAHORE", 50, 110, 3, TEAL)
+             + text("FORWARD DEPLOYED AI ENGINEER", 50, 110, 3, TEAL)
              + text("UNDER IQBAL'S SKY", 50, 140, 3, "#e6dcff"))
     hold = "22s ease-in-out 4s 1 forwards"
     css = (STAR_CSS
@@ -402,7 +402,7 @@ def hero():
            ".arch{animation:arch 6s ease-in-out infinite}@keyframes arch{50%{opacity:.45}}"
 )
     return svg(W, H, defs + clipped(W, H, scene), css,
-               "Pixel art for Zeeshan Hamid, forward deployed AI engineer: a Lahore rooftop at night; Badshahi Mosque, Iqbal's tomb and Minar-e-Pakistan behind; kites and lanterns; the sky turning to fajr")
+               "Pixel art for Zeeshan Hamid, forward deployed AI engineer: a rooftop at night; Badshahi Mosque, Iqbal's tomb and Minar-e-Pakistan behind; kites and lanterns; the sky turning to fajr")
 
 
 # ---------- shared section system: every middle panel uses this ----------
