@@ -642,11 +642,11 @@ def connect():
     scene = (f'<rect width="{W}" height="{H}" fill="url(#f)"/>'
              + f'<circle class="sun" cx="{262*P}" cy="{H+15}" r="60" fill="#fff1d6" opacity=".5" shape-rendering="auto"/>'
              + f'<path fill="#2a1a4a" d="{cells_d(left | right | mosque | domes | ground, P)}"/>'
-             + f'<g class="l1">{urdu("caravan1", ur_right, 60, 26, GOLD, "end")}</g>'
-             + f'<g class="l2">{urdu("caravan2", ur_right, 114, 26, GOLD, "end")}</g>'
-             + f'<g class="l3">{text("I SET OUT ALONE,", 40, 136, 3, CREAM)}{text("AND A CARAVAN GREW.", 40, 162, 3, CREAM)}</g>'
-             + f'<g class="l4">{text(cta, 40, 196, 3, "#ffffff")}'
-             + text("MAJROOH SULTANPURI", 40, 224, 2, "#f4eeff") + "</g>")
+             + f'<g class="l1">{urdu("caravan1", ur_right, 50, 26, GOLD, "end")}</g>'
+             + f'<g class="l2">{urdu("caravan2", ur_right, 100, 26, GOLD, "end")}</g>'
+             + f'<g class="l3">{text("I SET OUT ALONE,", 40, 120, 3, CREAM)}{text("AND A CARAVAN GREW.", 40, 146, 3, CREAM)}'
+             + text("- MAJROOH SULTANPURI", 40, 176, 2, "#cfc4f2") + "</g>"  # signs the sher, so it stays with it
+             + f'<g class="l4">{text(cta, 40, 218, 3, "#ffffff")}</g>')
     css = (".sun{animation:sun 12s ease-in-out infinite}@keyframes sun{50%{transform:translateY(-12px);opacity:.75}}"
            ".l1,.l2,.l3,.l4{animation:in 2.4s ease-out both}.l2{animation-delay:1.2s}.l3{animation-delay:2.4s}.l4{animation-delay:3.4s}"
            "@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}")

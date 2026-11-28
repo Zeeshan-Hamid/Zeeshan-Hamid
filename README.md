@@ -11,7 +11,7 @@
 
 <img src="assets/stack.svg?v=7" width="100%" alt="03 The sky I build with. The mind: Python, LLM agents, RAG, MCP, PyTorch. The hands: Tailwind, TypeScript, Next.js, React, Expo. The roots: Node, FastAPI, Postgres, Supabase, MongoDB." />
 
-<img src="assets/connect.svg?v=12" width="100%" alt="Fajr over the old city. Majrooh Sultanpuri: Main akela hi chala tha jaanib-e-manzil magar, log saath aate gaye aur karvaan banta gaya. I set out alone, and a caravan grew. Join the caravan. Let's connect." />
+<img src="assets/connect.svg?v=13" width="100%" alt="Fajr over the old city. Majrooh Sultanpuri: Main akela hi chala tha jaanib-e-manzil magar, log saath aate gaye aur karvaan banta gaya. I set out alone, and a caravan grew. Join the caravan. Let's connect." />
 
 <a href="https://www.linkedin.com/in/zeeshanhamid-ai/"><img src="assets/link-linkedin.svg?v=7" height="46" alt="LinkedIn" /></a>
 <a href="https://medium.com/@zeeshanhamid17"><img src="assets/link-medium.svg?v=7" height="46" alt="Medium" /></a>
